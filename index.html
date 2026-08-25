@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BackendLog — Roadmap Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-theme="light">
+<div class="shell">
+
+  <header class="masthead">
+    <div>
+      <p class="brand-eyebrow">Java DSA Interview Prep</p>
+      <h1 class="brand-title">BackendLog<span class="dot">.</span></h1>
+    </div>
+    <div class="masthead-right">
+      <div class="gauge-label"><span>Solved <b id="stat-solved">0</b> / <b id="stat-total">0</b></span><span id="stat-pct">0%</span></div>
+      <div class="gauge-fill-wrap"><div class="gauge-fill" id="gauge-fill"></div></div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-view="roadmap">Roadmap</button>
+    <button class="tab-btn" data-view="notes">Notes</button>
+    <button class="tab-btn" data-view="settings">Settings</button>
+  </nav>
+
+  <!-- ROADMAP VIEW -->
+  <section class="view active" id="view-roadmap">
+    <div class="roadmap-layout">
+      <aside class="sidenav" id="sidenav"></aside>
+      <div id="phase-container"></div>
+    </div>
+  </section>
+
+  <!-- NOTES VIEW -->
+  <section class="view" id="view-notes">
+    <div class="notes-wrap">
+      <div class="notes-compose">
+        <label class="p-link-label">Today's notes — approach, mistakes, things to revisit</label>
+        <textarea id="note-input" placeholder="e.g. Struggled with sliding window shrink condition on Q18. Revisit tomorrow before Q19..."></textarea>
+        <div class="notes-actions">
+          <span class="notes-date" id="today-date"></span>
+          <button class="btn-primary" id="save-note-btn">Save entry</button>
+        </div>
+      </div>
+      <div id="notes-list"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS VIEW -->
+  <section class="view" id="view-settings">
+    <div class="settings-wrap">
+      <div class="settings-card">
+        <h3>Appearance</h3>
+        <p>Switch between the light logbook and dark logbook themes.</p>
+        <div class="theme-toggle">
+          <button class="theme-btn active" data-theme-btn="light">Light</button>
+          <button class="theme-btn" data-theme-btn="dark">Dark</button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3>Your data</h3>
+        <p>Everything is stored only in this browser's local storage — nothing is sent anywhere. Export a backup before clearing your browser data, or before moving to a new machine.</p>
+        <div class="settings-row">
+          <button class="btn-secondary" id="export-btn">Export backup (.json)</button>
+          <button class="btn-secondary" id="import-btn">Import backup</button>
+          <input type="file" id="import-file" accept="application/json">
+          <button class="btn-danger" id="reset-btn">Reset all progress</button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3>About this tracker</h3>
+        <ul class="about-list">
+          <li><b>62</b> problems preloaded across <b>11</b> phases, matching your roadmap.</li>
+          <li>LeetCode links are pre-filled automatically — edit or replace any of them anytime.</li>
+          <li>Check a problem to mark it solved — it gets stamped and struck through.</li>
+          <li>Paste your Drive notes/solution link per problem in the second field.</li>
+          <li>Add extra problems or entire new phases anytime (e.g. Phase 11 — Intervals).</li>
+          <li>Built with plain HTML, CSS, and JS — deploy it anywhere as static files.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="credit">BACKENDLOG · LOCAL-ONLY · NO SERVER · NO ACCOUNT NEEDED</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="links.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
